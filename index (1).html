@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen Library – Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" data-go="home"><span class="logo">L</span>Lumen Library</a>
+  <nav id="nav">
+    <button data-go="home" class="active">Home</button>
+    <button data-go="search">Search books</button>
+    <button data-go="availability">Availability</button>
+    <button data-go="returns">Return &amp; fine<span id="dueBadge" class="badge" hidden>0</span></button>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Find it, borrow it, return it on time.</h1>
+      <p>Browse the catalogue, check what is on the shelf right now, and return books without the paperwork. Late fee: ₹5 per day.</p>
+      <div class="hero-cta">
+        <button class="btn primary" data-go="search">Search books</button>
+        <button class="btn ghost" data-go="availability">Check availability</button>
+      </div>
+    </div>
+    <div class="shelf" id="shelf" aria-hidden="true"></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sTitles">0</b><span>Titles</span></div>
+    <div class="stat"><b id="sAvail">0</b><span>Copies on shelf</span></div>
+    <div class="stat"><b id="sIssued">0</b><span>Books issued</span></div>
+    <div class="stat warn"><b id="sOver">0</b><span>Overdue</span></div>
+  </div>
+  <h2 class="h2">New on the shelf</h2>
+  <div class="grid" id="featured"></div>
+</section>
+
+<!-- SEARCH -->
+<section id="search" class="page">
+  <h2 class="h2">Search books</h2>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search by title, author or ID" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+  <p class="muted" id="resultCount"></p>
+  <div class="grid" id="results"></div>
+</section>
+
+<!-- AVAILABILITY -->
+<section id="availability" class="page">
+  <h2 class="h2">Check availability</h2>
+  <div class="toolbar">
+    <input id="aq" type="search" placeholder="Type a book title or ID, e.g. B104" autocomplete="off">
+  </div>
+  <div id="aResult" class="a-result"></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Copies</th><th>Status</th><th></th></tr></thead>
+      <tbody id="aBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- RETURN & FINE -->
+<section id="returns" class="page">
+  <h2 class="h2">Return &amp; fine</h2>
+  <div class="toolbar row">
+    <label class="field">Return date
+      <input type="date" id="retDate">
+    </label>
+    <p class="muted">Change the return date to see how the fine is calculated. Fine: ₹5 for every day after the due date.</p>
+  </div>
+  <div id="issuedList" class="issued"></div>
+  <h3 class="h3">Returned books</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Book</th><th>Member</th><th>Returned on</th><th>Days late</th><th>Fine paid</th></tr></thead>
+      <tbody id="histBody"></tbody>
+    </table>
+  </div>
+  <button class="btn ghost small" id="reset">Reset demo data</button>
+</section>
+</main>
+
+<!-- Issue modal -->
+<div class="overlay" id="issueModal">
+  <form class="modal" id="issueForm">
+    <h3 id="mTitle">Issue book</h3>
+    <p class="muted" id="mSub"></p>
+    <label class="field">Member name
+      <input id="mName" required placeholder="Your full name">
+    </label>
+    <label class="field">Loan period
+      <select id="mDays"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="21">21 days</option></select>
+    </label>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" id="mCancel">Cancel</button>
+      <button type="submit" class="btn primary">Issue book</button>
+    </div>
+  </form>
+</div>
+
+<!-- Return confirmation -->
+<div class="overlay" id="returnModal">
+  <div class="modal">
+    <h3 id="rTitle">Return book</h3>
+    <div id="rBody"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="rCancel">Cancel</button>
+      <button class="btn primary" id="rConfirm">Confirm return</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
